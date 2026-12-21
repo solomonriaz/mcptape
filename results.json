@@ -1,0 +1,10 @@
+{
+  "calls": 200,
+  "ms_per_call_direct": 0.024,
+  "ms_per_call_recording": 0.099,
+  "ms_per_call_slow_server": 27.347,
+  "ms_per_call_replay": 0.06,
+  "replays_identical": 20,
+  "replays": 20,
+  "live_runs_identical": 0
+}
