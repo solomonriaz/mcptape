@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -26,7 +27,12 @@ def record(path: str, command: list[str], source: BinaryIO, sink: BinaryIO) -> i
     """Starts the server and passes every line through unchanged, writing a copy to the tape."""
     lock = threading.Lock()
     with open(path, "x", encoding="utf-8") as tape:  # never overwrites a tape
-        server = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        try:
+            server = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        except OSError:
+            tape.close()
+            os.remove(path)  # an empty tape would be in the way of the next try
+            raise
         assert server.stdin and server.stdout
 
         def note(sender: str, line: bytes) -> None:
