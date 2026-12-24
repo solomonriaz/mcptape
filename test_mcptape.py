@@ -167,3 +167,10 @@ def test_with_the_official_sdk(tmp_path):
 
     recorded = asyncio.run(session(["record", path, "--", *TOY]))
     assert asyncio.run(session(["replay", path])) == recorded
+
+
+def test_a_server_that_does_not_start_leaves_no_tape(tmp_path):
+    path = tmp_path / "tape.jsonl"
+    done, _ = talk([*MCPTAPE, "record", str(path), "--", "no-such-server"], [])
+    assert done.returncode == 2
+    assert not path.exists()
